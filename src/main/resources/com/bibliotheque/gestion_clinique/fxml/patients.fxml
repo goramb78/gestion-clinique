@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.bibliotheque.gestion_clinique.vue.PatientController"
+      spacing="10"
+      style="-fx-padding: 20px;">
+
+    <!-- Titre -->
+    <Label text=" Gestion des Patients"
+           style="-fx-font-size: 20px; -fx-font-weight: bold;
+                  -fx-text-fill: #2c3e50;"/>
+
+    <!-- Barre de recherche et bouton ajouter -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <TextField fx:id="searchField"
+                   promptText="Rechercher un patient..."
+                   prefWidth="300"
+                   style="-fx-padding: 8px;"/>
+        <Button text=" Rechercher"
+                onAction="#handleRechercher"
+                style="-fx-background-color: #3498db;
+                       -fx-text-fill: white;
+                       -fx-cursor: hand;
+                       -fx-padding: 8px 15px;"/>
+        <Button text=" Ajouter"
+                onAction="#handleAjouter"
+                style="-fx-background-color: #27ae60;
+                       -fx-text-fill: white;
+                       -fx-cursor: hand;
+                       -fx-padding: 8px 15px;"/>
+    </HBox>
+
+    <!-- Tableau des patients -->
+    <TableView fx:id="patientsTable"
+               VBox.vgrow="ALWAYS"
+               style="-fx-font-size: 13px;">
+        <columns>
+            <TableColumn fx:id="colId"
+                         text="ID" prefWidth="50"/>
+            <TableColumn fx:id="colNom"
+                         text="Nom" prefWidth="120"/>
+            <TableColumn fx:id="colPrenom"
+                         text="Prénom" prefWidth="120"/>
+            <TableColumn fx:id="colDateNaissance"
+                         text="Date Naissance" prefWidth="130"/>
+            <TableColumn fx:id="colSexe"
+                         text="Sexe" prefWidth="80"/>
+            <TableColumn fx:id="colTelephone"
+                         text="Téléphone" prefWidth="120"/>
+            <TableColumn fx:id="colGroupeSanguin"
+                         text="Groupe" prefWidth="80"/>
+            <TableColumn fx:id="colActions"
+                         text="Actions" prefWidth="150"/>
+        </columns>
+    </TableView>
+
+    <!-- Message erreur/succès -->
+    <Label fx:id="messageLabel"
+           text=""
+           style="-fx-font-size: 13px;"/>
+
+</VBox>

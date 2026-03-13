@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.bibliotheque.gestion_clinique.vue.LoginController"
+            prefHeight="400.0"
+            prefWidth="700.0">
+
+    <HBox AnchorPane.topAnchor="0"
+          AnchorPane.bottomAnchor="0"
+          AnchorPane.leftAnchor="0"
+          AnchorPane.rightAnchor="0">
+
+        <!--PANNEAU GAUCHE  -->
+        <VBox alignment="CENTER"
+              prefWidth="350"
+              spacing="15"
+              style="-fx-background-color: #1565C0;">
+            <padding>
+                <Insets top="40" bottom="40" left="30" right="30"/>
+            </padding>
+
+            <Label text=""
+                   style="-fx-font-size: 55px;"/>
+
+            <Label text="Clinique Médicale"
+                   style="-fx-font-size: 22px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: white;"/>
+
+            <Label text="Système de Gestion Intégré"
+                   style="-fx-font-size: 12px;
+                          -fx-text-fill: #BBDEFB;"/>
+
+            <Label text="━━━━━━━━━━━━━━━━"
+                   style="-fx-text-fill: #BBDEFB; -fx-opacity: 0.4;"/>
+
+            <Label text="Gérez vos patients, rendez-vous&#10;et consultations en toute simplicité."
+                   wrapText="true"
+                   textAlignment="CENTER"
+                   style="-fx-font-size: 11px;
+                          -fx-text-fill: #BBDEFB;
+                          -fx-text-alignment: center;"/>
+        </VBox>
+
+        <!-- ===== PANNEAU DROIT ===== -->
+        <VBox alignment="CENTER"
+              prefWidth="350"
+              spacing="16"
+              style="-fx-background-color: #F5F7FA;">
+            <padding>
+                <Insets top="50" bottom="50" left="45" right="45"/>
+            </padding>
+
+            <!-- Titre -->
+            <Label text="Connexion"
+                   style="-fx-font-size: 24px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: #1A237E;"/>
+
+            <Label text="Veuillez entrer vos identifiants"
+                   style="-fx-font-size: 12px;
+                          -fx-text-fill: #9E9E9E;"/>
+
+            <!-- Champ Email -->
+            <VBox spacing="5">
+                <Label text="Adresse Email"
+                       style="-fx-font-size: 12px;
+                              -fx-font-weight: bold;
+                              -fx-text-fill: #424242;"/>
+                <TextField fx:id="emailField"
+                           promptText="exemple@clinique.com"
+                           style="-fx-pref-height: 40px;
+                                  -fx-font-size: 13px;
+                                  -fx-background-radius: 6;
+                                  -fx-border-color: #BDBDBD;
+                                  -fx-border-radius: 6;
+                                  -fx-padding: 0 10 0 10;"/>
+            </VBox>
+
+            <!-- Champ Mot de passe -->
+            <VBox spacing="5">
+                <Label text="Mot de passe"
+                       style="-fx-font-size: 12px;
+                              -fx-font-weight: bold;
+                              -fx-text-fill: #424242;"/>
+                <PasswordField fx:id="passwordField"
+                               promptText="••••••••"
+                               style="-fx-pref-height: 40px;
+                                      -fx-font-size: 13px;
+                                      -fx-background-radius: 6;
+                                      -fx-border-color: #BDBDBD;
+                                      -fx-border-radius: 6;
+                                      -fx-padding: 0 10 0 10;"/>
+            </VBox>
+
+            <!-- Message d'erreur -->
+            <Label fx:id="errorLabel"
+                   text=""
+                   wrapText="true"
+                   maxWidth="260"
+                   style="-fx-text-fill: #C62828;
+                          -fx-font-size: 12px;"/>
+
+            <!-- Bouton Connexion -->
+            <Button text="Se connecter"
+                    onAction="#handleLogin"
+                    maxWidth="Infinity"
+                    style="-fx-background-color: #1565C0;
+                           -fx-text-fill: white;
+                           -fx-font-size: 14px;
+                           -fx-font-weight: bold;
+                           -fx-pref-height: 42px;
+                           -fx-background-radius: 6;
+                           -fx-cursor: hand;"/>
+
+        </VBox>
+    </HBox>
+</AnchorPane>

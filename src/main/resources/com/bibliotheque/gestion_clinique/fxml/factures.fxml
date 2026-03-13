@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.bibliotheque.gestion_clinique.vue.FactureController"
+      spacing="10"
+      style="-fx-padding: 20px;">
+
+    <!-- Titre -->
+    <Label text=" Gestion des Factures"
+           style="-fx-font-size: 20px; -fx-font-weight: bold;
+                  -fx-text-fill: #2c3e50;"/>
+
+    <!-- Barre d'outils -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Button text=" Nouvelle Facture"
+                onAction="#handleAjouter"
+                style="-fx-background-color: #27ae60;
+                       -fx-text-fill: white;
+                       -fx-cursor: hand;
+                       -fx-padding: 8px 15px;"/>
+        <Button text=" Toutes"
+                onAction="#handleTous"
+                style="-fx-background-color: #7f8c8d;
+                       -fx-text-fill: white;
+                       -fx-cursor: hand;
+                       -fx-padding: 8px 15px;"/>
+        <Button text=" Payées"
+                onAction="#handlePayees"
+                style="-fx-background-color: #27ae60;
+                       -fx-text-fill: white;
+                       -fx-cursor: hand;
+                       -fx-padding: 8px 15px;"/>
+        <Button text=" Non Payées"
+                onAction="#handleNonPayees"
+                style="-fx-background-color: #e74c3c;
+                       -fx-text-fill: white;
+                       -fx-cursor: hand;
+                       -fx-padding: 8px 15px;"/>
+    </HBox>
+
+    <!-- Tableau -->
+    <TableView fx:id="facturesTable"
+               VBox.vgrow="ALWAYS"
+               style="-fx-font-size: 13px;">
+        <columns>
+            <TableColumn fx:id="colId"
+                         text="ID" prefWidth="50"/>
+            <TableColumn fx:id="colDate"
+                         text="Date" prefWidth="100"/>
+            <TableColumn fx:id="colPatient"
+                         text="Patient" prefWidth="150"/>
+            <TableColumn fx:id="colMontant"
+                         text="Montant (DH)" prefWidth="120"/>
+            <TableColumn fx:id="colModePaiement"
+                         text="Mode Paiement" prefWidth="130"/>
+            <TableColumn fx:id="colStatut"
+                         text="Statut" prefWidth="100"/>
+            <TableColumn fx:id="colActions"
+                         text="Actions" prefWidth="200"/>
+        </columns>
+    </TableView>
+
+    <!-- Message -->
+    <Label fx:id="messageLabel"
+           text=""
+           style="-fx-font-size: 13px;"/>
+
+</VBox>
